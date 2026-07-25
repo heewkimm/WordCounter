@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speech Word Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Speech Word Counter</h1>
+    <p class="subtitle">Paste your speech script below and count words per sentence &amp; total.</p>
+
+    <textarea id="inputText" placeholder="Paste your speech here..."></textarea>
+
+    <div class="button-row">
+      <button id="countBtn">Count Words</button>
+      <button id="clearBtn" class="secondary">Clear</button>
+    </div>
+
+    <!-- Cleaned text preview -->
+    <div id="cleanedPreview" class="cleaned-preview hidden">
+      <div class="cleaned-header">
+        <span class="cleaned-title">Cleaned Text Preview</span>
+        <span id="removedBadge" class="removed-badge"></span>
+      </div>
+      <div id="cleanedText" class="cleaned-body"></div>
+    </div>
+
+    <!-- Total count summary -->
+    <div id="summary" class="summary hidden">
+      <span class="label">Total Words</span>
+      <span id="totalCount" class="total-number">0</span>
+    </div>
+
+    <!-- Per-sentence breakdown -->
+    <div id="results" class="results hidden">
+      <h2>Sentence Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Sentence</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="counter.js"></script>
+</body>
+</html>

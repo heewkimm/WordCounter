@@ -1,0 +1,269 @@
+/* ── Reset & base ────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ── Layout ──────────────────────────────────────── */
+.container {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 760px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #718096;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Textarea ────────────────────────────────────── */
+textarea {
+  width: 100%;
+  height: 200px;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.2s;
+  outline: none;
+}
+textarea:focus { border-color: #4299e1; }
+
+/* ── Buttons ─────────────────────────────────────── */
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:active { transform: scale(0.97); }
+
+button#countBtn {
+  background: #4299e1;
+  color: #fff;
+}
+button#countBtn:hover { background: #3182ce; }
+
+button.secondary {
+  background: #edf2f7;
+  color: #4a5568;
+}
+button.secondary:hover { background: #e2e8f0; }
+
+/* ── Summary box ─────────────────────────────────── */
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ebf8ff;
+  border: 1.5px solid #bee3f8;
+  border-radius: 8px;
+  padding: 1rem 1.4rem;
+  margin-top: 1.5rem;
+}
+
+.summary .label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2b6cb0;
+}
+
+.total-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2b6cb0;
+}
+
+/* ── Results table ───────────────────────────────── */
+.results {
+  margin-top: 1.5rem;
+}
+
+.results h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.75rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead tr {
+  background: #f7fafc;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  font-weight: 700;
+  color: #4a5568;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td:first-child { width: 2.5rem; color: #a0aec0; font-weight: 600; vertical-align: top; padding-top: 0.85rem; }
+
+tbody tr:hover { background: #f7fafc; }
+
+/* word count badge */
+td .badge {
+  display: inline-block;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ── Word highlight chips ────────────────────────── */
+.sentence-cell {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.65rem !important;
+}
+
+/* Word count label — sits above the chip row, outside the chips */
+.sentence-word-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #276749;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+/* Flex-wrap container so wrappers flow naturally across lines */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.35rem;
+  align-items: flex-end;
+}
+
+/* Wrapper: stacks the number above the chip, number is NOT inside the green box */
+.word-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+/* Number above the chip — plain text, outside the green border */
+.word-num {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #4a5568;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Green chip — contains only the word, no number inside */
+.word-chip {
+  display: inline-block;
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 5px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.88rem;
+  color: #22543d;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* word count badge (kept for potential reuse) */
+td .badge {
+  display: inline-block;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ── Utility ─────────────────────────────────────── */
+.hidden { display: none; }
+
+/* ── Cleaned text preview ────────────────────────── */
+.cleaned-preview {
+  margin-top: 1.25rem;
+  border: 1.5px solid #c6f6d5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cleaned-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #f0fff4;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #c6f6d5;
+}
+
+.cleaned-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #276749;
+}
+
+.removed-badge {
+  font-size: 0.75rem;
+  background: #fed7d7;
+  color: #9b2c2c;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-weight: 600;
+}
+
+.cleaned-body {
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #2d3748;
+  white-space: pre-wrap;
+  max-height: 160px;
+  overflow-y: auto;
+  background: #fff;
+}
